@@ -102,6 +102,10 @@ LTMs could serve as invaluable tools for:
 - **[GeneICL](https://github.com/BoevaLab/GeneICL)**: Tabular foundation model for bulk transcriptomics classification, regression, and survival (`pip install geneicl`). Checkpoints ship with the package.
 
 - **[TabOmics](https://github.com/lbotecur/tabomics)**: Open 7.3M-parameter tabular foundation model for wide, low-sample tables, pretrained on synthetic data (`pip install git+https://github.com/lbotecur/tabomics.git`). Weights: [v2.5](https://huggingface.co/lbotecur/tabomics-v2.5), [v2](https://huggingface.co/lbotecur/tabomics-v2).
+- **[FirePFN](https://github.com/LUH-AI/FirePFN)**: Open-source tabular foundation model with linear scaling in the number of training rows, pretrained on synthetic data. Includes pretraining code and the evaluation pipeline.
+- **[EpICL](https://github.com/ElSacho/EpICL)**: Pretraining code and weights for EpICL, an epistemic tabular foundation model for regression that returns a posterior over the conditional law, not only its mean.
+- **[Lattice](https://github.com/hachure-ai/Lattice)**: Tabular foundation models for classification and regression (about 10M and 38M parameters) and a native multi-output model. Weights: [hachure-ai/Lattice](https://huggingface.co/hachure-ai/Lattice) (CC BY-NC 4.0).
+- **[Tabular Selective Attention](https://github.com/daniallegue/TSA)**: Model-agnostic scores that reshape a TFM's attention over context rows, with pruning of uninformative rows.
 
 ## Papers
 
@@ -703,6 +707,21 @@ LTMs could serve as invaluable tools for:
   [Paper](https://arxiv.org/abs/2611.15329) | [Code](https://github.com/lbotecur/tabomics) | [v2.5](https://huggingface.co/lbotecur/tabomics-v2.5) | [v2](https://huggingface.co/lbotecur/tabomics-v2)
   > A 7.3M-parameter family pretrained only on synthetic tables. One forward pass uses every feature kept after preprocessing and returns predictions, attention-derived feature-importance scores, and test-sample embeddings. On 46 high-dimensional, low-sample classification tasks, TabOmics v2.5 with eight ensemble members reports the highest mean AUROC among the models compared (0.943) and outperforms eight-member TabPFN-3.5 on 32 tasks with about 30 times fewer parameters. A single member reaches mean AUROC 0.941, against 0.942 for eight-member TabPFN-3.5, with no significant paired difference under the paper's task-level analysis. On synthetic tables, feature recovery is similar to TabPFN-Wide, and predictions stay above chance at 30,000 features. On the breast-cancer tasks, top-ranked genes include PAM50 genes that define the subtype labels; the authors treat that as concordance with the label definition rather than independent biological validation.
 
+- **FirePFN: Fast In-Context Representation Encoding For Scaling Tabular PFNs** (arXiv, Dec 2026)
+  *Felix Koch, Sasa Mladenovic, Marius Lindauer, Benjamin Tischler, Marcel Wever*
+  [Paper](https://arxiv.org/abs/2612.05628) | [Code](https://github.com/LUH-AI/FirePFN)
+  > Open-source tabular foundation model pretrained only on synthetic data, with linear scaling in the number of training rows. The paper presents it as the first state-of-the-art open-source TFM with that scaling. It is competitive with TabICLv2 and LightPFN, reports the lowest end-to-end inference times among the models compared, and runs on datasets of up to 450 million training rows. It lies on the Pareto front of TabArena, TALENT, BeyondArena, and RamanBench, and reports inference on more than 10 million training rows in a minute.
+
+- **EpICL: Epistemic Tabular Foundation Models for Full Bayesian Inference** (arXiv, Dec 2026)
+  *Sacha Braun, Michael I. Jordan, Francis Bach, David Holzmüller*
+  [Paper](https://arxiv.org/abs/2612.04473) | [Code](https://github.com/ElSacho/EpICL)
+  > Tabular foundation models approximate Bayesian inference but return only the posterior mean of the conditional law, so they give no credible interval for a functional such as the conditional mean, and they cannot split uncertainty into epistemic and aleatoric parts. EpICL pairs tabular regression with a neural-process-style posterior. A warped Student-t process head, optionally combined with a latent-variable model, can be transferred to a new TFM without retraining through copula coupling. On BeyondArena the models hold the five highest Elo scores in joint likelihood and beat Kumo Tabular-L on up to 36 of 38 datasets. The same posteriors are applied to batch active learning, to average treatment effects (intervals twice as narrow as the baselines at the same coverage), and to Bayes-risk estimation, where they outperform every baseline in the study.
+
+- **Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems** (arXiv, Dec 2026)
+  *Si-Yang Liu, Hao-Run Cai, Yi-Chen Zhu, Wei-Xiang Mao, Guo Yu, Zhen Xu, et al., Han-Jia Ye*
+  [Paper](https://arxiv.org/abs/2612.02229) | [Code](https://github.com/hachure-ai/Lattice) | [Weights](https://huggingface.co/hachure-ai/Lattice)
+  > A family of tabular foundation models, pretrained on synthetic tasks and adapted by in-context learning without fine-tuning, intended as the predictive core of broader systems. Classification and regression models have about 10 million and 38 million parameters. On TabArena, TALENT, BeyondArena, and TabBench-Bio, Lattice outperforms strong task-specific tabular methods and is competitive with tabular foundation models of comparable size, with a favorable accuracy-efficiency trade-off. The native multi-output model, Lattice-MT, shares computation across targets and reduces inference cost while remaining competitive. Weights pretrained only on synthetic tables also transfer to frozen image and audio embeddings for few-shot classification. A Predictive Harness maps domain problems onto one context-query interface; the paper demonstrates robotic manipulation, game decisions, EEG decoding, SAT solver selection, causal effect estimation, and black-box optimization.
+
 ### Synthetic Data & Generation
 
 - **TabuLa: Harnessing Language Models for Tabular Data Synthesis** (arXiv 2023)
@@ -970,6 +989,11 @@ LTMs could serve as invaluable tools for:
   [Paper](https://arxiv.org/abs/2610.23073)
   > Pretrains the message-passing relational model Griffin on synthetic relational databases and feeds its latents to a frozen in-context predictor, with no training on the target task. On 16 real relational classification tasks, a curriculum from schema-guided to schema-agnostic synthetic data is the strongest synthetic-only setting, and appending it after real-data pretraining yields the best encoders in the study.
 
+- **From Synthetic Databases to Relational Representations: The Role of Curricula, DFS, and Depth in Graph-Based Relational Foundation Models** (arXiv, Nov 2026)
+  *Mohammad Sadeq Abolhasani, Viswanath Ganapathy*
+  [Paper](https://arxiv.org/abs/2611.39205)
+  > Follow-up on the same Griffin encoder, kept frozen and read out with a frozen TabICL head. On 16 real classification tasks, synthetic pretraining helps, and an ordered curriculum from schema-guided to schema-agnostic data beats every single-stage mixture of the same corpora and real-data pretraining alone; appending that curriculum after real-data pretraining is best. On the eight regression tasks, no frozen encoder beats raw target-row features. Hop-bounded Deep Feature Synthesis aggregates are the only frozen change that overtakes raw features on regression, and they improve both classification and regression as hop depth grows. Four-hop subgraphs stay unused while the encoder is frozen; fine-tuning it into the head unlocks them and gives the best classification and regression scores in the study.
+
 ### Time Series & Sequential Data
 
 PFN-style and TFM-based approaches to forecasting, time-series classification, and event sequences. See also **TabPFN-TS** above.
@@ -1093,6 +1117,11 @@ PFN-style and TFM-based approaches to forecasting, time-series classification, a
   *Hadi Mehdizavareh, Gabriele Santangelo, Giovanna Nicora, Pietro Bosoni, Simon Lebech Cichosz, Arianna Dagliati, Arijit Khan, Riccardo Bellazzi*
   [Paper](https://arxiv.org/abs/2611.01851)
   > Learns a diffusion prior over joint laboratory values and observation masks, then trains a PFN on context-query tasks sampled from that prior so missingness is part of the task. With no target-domain adaptation it is the best reported model for imputation and forecasting on held-out MIMIC-III and external eICU; overall/macro nRMSD runs from 0.193/0.186 (internal imputation) to 0.297/0.297 (external forecasting).
+
+- **Multivariate Time Series Causal Foundation Model with In-Context Learning** (arXiv, Dec 2026)
+  *Mehmet Yigit Balik, Pekka Marttinen, Harri Lähdesmäki*
+  [Paper](https://arxiv.org/abs/2612.05159)
+  > A prior-data fitted network for multivariate series under a planned sequence of interventions. Trained only on synthetic trajectories from a prior over temporal structural causal models, it forecasts every variable, the outcome and the covariates, over a multi-step horizon in one forward pass from an individual's history, a context of related trajectories, and the treatment plan. Without task-specific training it is competitive with domain-trained baselines and a causal PFN on interventional outcome prediction, and more accurate than the compared baselines at forecasting the time-varying covariates.
 
 **Selected time-series foundation model papers from the ICML 2026 FMSD Workshop** (the workshop unifies the tabular and time-series communities):
 
@@ -1432,6 +1461,11 @@ PFN-style and TFM-based approaches to forecasting, time-series classification, a
   [Paper](https://arxiv.org/abs/2611.12491) | [OpenReview](https://openreview.net/forum?id=y7ZFsfh2Uy) | [NeurIPS](https://neurips.cc/virtual/2026/167775) | [Code](https://github.com/PriorLabs/matsci-bo-bench)
   > Evaluates TabPFN and TabICL as out-of-the-box surrogates for Bayesian optimization on two standard materials-science benchmarks, against Gaussian processes, random forests, and CatBoost. The TFMs are competitive across the tasks as untuned models that were not trained for active learning.
 
+- **Beyond Synthetic Priors: Context-Aware Learning Curve Extrapolation for Data Collection** (arXiv, Dec 2026)
+  *Cheng Yan, Steven Adriaensen, Johannes Hog, Herilalaina Rakotoarison, Tom Viering*
+  [Paper](https://arxiv.org/abs/2612.07730) | [Code](https://github.com/learning-curve-research/CTX-LC-PFN)
+  > Learning-curve extrapolation usually relies on hand-designed synthetic priors. Real-LC-PFN instead trains a transformer on real learning curves from LCDB 1.1, with a curve-augmentation scheme and a content-free register token. Conditioning on learner identity and observed training performance helps, while dataset meta-features do not; that context-aware model is CTX-LC-PFN. On LCDB 1.1 both improve extrapolation accuracy and uncertainty calibration. On a sequential data-collection task (Learn-Optimize-Collect) they waste less labelling budget than parametric baselines such as power laws, reach the target performance more often, and cut decision time by up to two orders of magnitude.
+
 ### Architectures & Training
 
 - **MotherNet: A Foundational Hypernetwork for Tabular Classification** (arXiv 2023)
@@ -1562,6 +1596,21 @@ PFN-style and TFM-based approaches to forecasting, time-series classification, a
   *Mieszko Komisarczyk, Saurabh Mathur, Maurice Kraus, Sriraam Natarajan, Kristian Kersting*
   [Paper](https://arxiv.org/abs/2610.41819)
   > Trains one looped TabPFN-style transformer to run at many depths by supervising randomly sampled early exits, so a single checkpoint covers several inference budgets. On 30 OpenML classification datasets it matches six depth-specific looped models while cutting training cost by more than half, and matches a 12-layer TabPFN-style baseline with 25% fewer inference FLOPs.
+
+- **Tabular Selective Attention** (arXiv, Dec 2026)
+  *Rohith Saai Pemmasani Prabakaran, Daniel De Dios Allegue, Nour Shaheen, David Holzmüller, Madelon Hulsebos*
+  [Paper](https://arxiv.org/abs/2612.02222) | [Code](https://github.com/daniallegue/TSA)
+  > Each TFM prediction attends over a context of labelled training rows. Temperature scaling uses one scalar that must both suppress the uninformative tail and keep attention mass on the whole informative set. Retrieval selects rows instead, but it uses row similarity as a proxy for the attention the model would assign. Tabular Selective Attention learns a non-negative score for each test and training row that reshapes the attention distribution toward all informative samples. On TabICLv2 and TabDPT it outperforms existing curation methods on TabArena, and pruning rows with these scores speeds inference while largely preserving accuracy.
+
+- **QDMAC: Query-Distribution Mask-Aligned Context for TabPFN** (arXiv, Dec 2026)
+  *Sesank Vardhan Arepalli, Ujval Irrinki, Rakesh Kumar Surapani, Arun Morampudi, Praveena Padi*
+  [Paper](https://arxiv.org/abs/2612.00821)
+  > Training-free TabPFN transformation for the case where the labelled context is fully observed but a deployment batch is missing feature panels. It copies the query batch's missingness pattern onto the context, using masks but not query values or labels, assigns masks within label strata, and needs one TabPFN call. Under heterogeneous panel dropout it reduced log loss versus native TabPFN on seven of eight datasets in a frozen confirmatory study (median 0.0491 nats) and on 12 of 15 OpenML-CC18 datasets in a replication (median 0.0308 nats). A claim that it recovered more than half the gain of a multi-call mask-matched comparator was not supported, and the replication test loses significance on datasets without multi-level nominal features, whose integer codes affect how panels are built. The paper does not claim universal robustness or a gain when query masks are unavailable.
+
+- **Supporting Time Series and Tabular Foundation Models in BigQuery** (arXiv, Dec 2026)
+  *Haoming Chen, Qiang Hao, Xi Cheng, Haiyang Qi, et al., Yichen Zhou, Rajat Sen, Weihao Kong, Abhimanyu Das*
+  [Paper](https://arxiv.org/abs/2612.03125)
+  > Production deployment of TimesFM (`AI.FORECAST`) and TabFM (`AI.PREDICT`) in BigQuery, so zero-shot forecasting and in-context tabular prediction run as SQL without a per-task training job. TabFM uses a two-stage prefill-decode plan with chunked key-value cache broadcast, shared-memory reuse, and class-balanced subsampling so workers do not repeat in-context learning. TimesFM uses a hash-partitioned C++ TFLite runtime, reported 2.29× faster than a Python PyTorch path; 8-bit quantization adds a 2.53× cut in resident memory (4.15× combined) and a 3.58× faster cold start, with a -0.29% mean MASE shift. The evaluation covers 56 GIFT-Eval benchmarks, enterprise forecasting workloads up to 10 million series, and the 51 TabArena tasks. The paper reports that these zero-shot models scale to billions of rows and match or outperform fully trained models such as XGBoost without a manual training pipeline.
 
 ### Theory & Analysis
 
@@ -1880,6 +1929,11 @@ PFN-style and TFM-based approaches to forecasting, time-series classification, a
   [Paper](https://arxiv.org/abs/2611.14697)
   > A benchmark of table-level embeddings on consistency under partial views, discriminability across label granularities, robustness to benign perturbations, and efficiency. Across twelve methods, lightweight schema and text fingerprints are among the strongest. Mean, max, and three other parameter-free pools of TabPFN and ConTextTab states trail those fingerprints, despite both models being strong row-level predictors. Learning only the composition rule over frozen ConTextTab cell states, with support-conditioned distribution matching, raises the Spearman correlation between embedding similarity and partial-view overlap from 0.04 to 0.43–0.50 on synthetic data and improves triplet ranking, clustering, and retrieval, with smaller systematic gains on real data.
 
+- **Verifiable Tabular Foundation Models** (arXiv, Dec 2026)
+  *Ulrich Aïvodji, Léo Gagnon, Marc-Olivier Killijian, Louis Tremblay Thibault*
+  [Paper](https://arxiv.org/abs/2612.00649) | [Code](https://github.com/tremblaythibaultl/vtfm)
+  > Shows that a tabular foundation model can be checked with verifiable computation at practical cost. The prototype, built on open-weight TabPFN v2, proves correct classification in seconds. An offline phase proves in-context learning once per training set; an online phase proves inference and, as a side effect, yields a proof of in-context learning. With context compression, online proofs take less than 2 seconds, are smaller than 2 MB, and verify in hundreds of milliseconds. The proofs are not claimed to be zero-knowledge. Relative to prior work on proving LLM inference in zero-knowledge, the paper reports improvements of up to 50×, 12×, and 100× on proving time, proof size, and verification time.
+
 ### Applications & Domain Studies
 
 TFMs applied outside classic tabular benchmarks, and domain-specific evaluations that report where they win or fail.
@@ -1920,6 +1974,11 @@ TFMs applied outside classic tabular benchmarks, and domain-specific evaluations
   *Blazej Banaszewski, Andrew W. Fitzgibbon*
   [Paper](https://arxiv.org/abs/2608.18982) | [OpenReview](https://openreview.net/forum?id=ChiaszwjMu)
   > A molecular foundation model pretrained on 81M molecules that pairs learned representations with a PFN-style in-context head for data-limited bioassay prediction.
+
+- **Emergent Abilities of Tabular Foundation Models: From Tables, to Text, Images, and Robotics** (arXiv, Nov 2026)
+  *Marcos V. Conde, Laura Fink, Olivier Grellier, Sri Ambati*
+  [Paper](https://arxiv.org/abs/2611.38843)
+  > Applies one frozen TabH2O checkpoint, with no multimodal projector, outside the tables it was pretrained on. Sentence embeddings, flattened pixels, motion histories, and LiDAR scans are written as numerical columns. The paper reports 93.3% on IMDb, 100-shot MNIST, a gain of 24 balanced-accuracy points on mixed text-and-tabular fraud detection, and results ahead of matched linear, tree, and neural baselines on motion forecasting and robot cloning, including steering a car from LiDAR. Transfer fails when context is scarce, the target is near-linear, or the distribution shifts.
 
 **Science & engineering**
 
@@ -1998,6 +2057,26 @@ TFMs applied outside classic tabular benchmarks, and domain-specific evaluations
   [Paper](https://arxiv.org/abs/2611.14462)
   > Untuned TabPFN predicts impact sensitivity, decomposition temperature, and crystal density of energetic materials. It outperforms the best published models for all three properties, and tuned XGBoost, random forests, and Gaussian processes, both on hand-crafted molecular descriptors and on Chemprop message-passing embeddings. On all three properties, TabPFN on Chemprop's own embedding is more accurate than Chemprop's predictions, and TabPFN is more than an order of magnitude faster than XGBoost. Because it predicts a full target distribution, the paper compares that uncertainty with the empirical distribution of compounds that were measured more than once, and ranks features with Shapley values.
 
+- **COIN: Training-Free Remote-Sensing Mapping From a Few Labeled Regions via TabPFN In-Context Learning** (arXiv, Dec 2026)
+  *Sha Lu, Jixue Liu, Lin Liu, Jiuyong Li, Kaylen Smith, Stefan Peters*
+  [Paper](https://arxiv.org/abs/2612.06662)
+  > Propagates a few confidently labelled regions to a full map. Each scene is split into superpixels, every region gets a compact descriptor, and a frozen TabPFN labels the rest from the labelled regions. On twelve hyperspectral smoke scenes mapped from analyst-drawn seeds, mean smoke F1 is 0.71, against at most 0.63 for random forests, gradient-boosted trees, and nearest neighbours trained on the same seeds, and COIN is highest in ten of the twelve scenes. On six multispectral vegetation sites, with region labels simulated from reference masks, 1000 labelled regions per site give a present-class mean intersection over union of 0.71 on tiles from separate spatial blocks, against at most 0.67 for the same classifiers, and COIN is the most accurate method in every site at 250 and at 1000 regions. Tree ensembles given up to 44 times more regions do not close the gap on average.
+
+- **Integrating Surface Observations and Numerical Weather Prediction Guidance for Wind Gust Nowcasting Using a Tabular Foundation Model** (arXiv, Dec 2026)
+  *Chau-Lam Yu, Harish Baki, Sukanta Basu*
+  [Paper](https://arxiv.org/abs/2612.02711) | [Code](https://github.com/HarishBaki/TabPFN-based-gust-nowcasting-from-mesonet-observations)
+  > Nowcasts extreme convective wind gusts with TabPFN, combining New York State Mesonet surface observations, archived High-Resolution Rapid Refresh forecasts, and neighbourhood lagged cross-correlations. In backtests the hybrid model beats persistence, raw HRRR gust potential, TabPFN postprocessing of HRRR alone, and TabPFN on mesonet observations alone, over a six-hour horizon. Recent observations dominate short leads; HRRR predictors become more important beyond 2-3 hours and then dominate.
+
+- **RxnPFN: Towards Universal Training-free Prediction of Reaction Properties from Enantioselectivity to Yield** (arXiv, Nov 2026)
+  *Jiaqing Xie, Yuxin Wang, Xiaopeng He, Ben Gao, Zihao Ye, Yuqiang Li, Tong Zhu, Zheng Ling, Xipeng Qiu*
+  [Paper](https://arxiv.org/abs/2611.38505)
+  > Encodes a reaction by component roles and by bonds broken and formed. A frozen pretrained tabular network reads those descriptors together with measured context reactions and returns a prediction in seconds, with fixed weights. On 15,226 published asymmetric reactions, pooled test R² is 0.856, against 0.814 for the best tree ensemble on the same inputs and 0.816 for the same network on a standard descriptor. On 940 olefin-hydrogenation test reactions, the favoured enantiomer is correct for 96.9% when the recorded product is supplied and for 89.7% when its stereochemistry is removed. The substrate-to-product change encodes the observed enantiomer, and that stereochemistry is not available before an experiment, so the paper treats the product-free score as the relevant one. Four reactions from a withheld study cut that study's prediction error by two thirds. The same frozen network is also applied to ketone-reduction conversion, oxidation yield, cobalt-hydrogenation selectivity, Sadphos Heck selectivity, and Buchwald-Hartwig yield. Accuracy tracks how close a query is to precedent and falls when whole ligand families, scaffolds, or publications are held out.
+
+- **Fitting Bayesian stable isotope mixing models in under a second with prior-data fitted networks** (arXiv, Nov 2026)
+  *Andrew C. Parnell, Richard Inger, Brice X. Semmens, Eric J. Ward, Andrew L. Jackson, Brian C. Stock*
+  [Paper](https://arxiv.org/abs/2611.38583) | [Code](https://github.com/andrewcparnell/MixSIARPFN) | [Weights](https://doi.org/10.5281/zenodo.24002247)
+  > Replaces MixSIAR's per-dataset MCMC with transformers trained once on millions of datasets drawn from MixSIAR's own model and priors. A new dataset returns the posterior of every diet proportion and model parameter in one pass; an R package keeps MixSIAR's input files and calls. On 400 simulated datasets held out from development, MixSIARPFN was 3% to 4% less accurate than MCMC on average under MixSIAR's usual error structures, and its 95% intervals contained the true diet 96% to 97% of the time, matching MCMC's coverage. Each fit took under a second on one core, more than 3,000 times faster than MixSIAR. It matched MixSIAR closely on five of nine real examples and differed more on the geese and wolves examples, where MixSIAR's own fit is poor. The authors recommend confirming a final model with MCMC when the data fit poorly or the conclusion rests on a small difference.
+
 **Healthcare**
 
 - **Retrieval-aligned Tabular Foundation Models Enable Robust Clinical Risk Prediction in Electronic Health Records Under Real-world Constraints** (arXiv 2026)
@@ -2034,6 +2113,11 @@ TFMs applied outside classic tabular benchmarks, and domain-specific evaluations
   *Michael Bohl, Alexander Theus, David Wissel, Valentina Boeva*
   [Paper](https://arxiv.org/abs/2610.08694) | [Code](https://github.com/BoevaLab/GeneICL)
   > A 4.2M-parameter tabular foundation model with a semi-synthetic pretraining prior built from measured bulk expression profiles and a parameter-efficient recurrent architecture. Right-censored survival is reduced to regression with Cox partial-likelihood residuals, and inference runs the frozen model with no gradient updates. On 80 clinical outcome tasks spanning classification, regression, and survival, it ranks best overall among the foundation models and tuned baselines in the study, with up to 387× fewer parameters and predictions in seconds on a laptop CPU.
+
+- **Personalization of Machine Learning Fear Predictions for Exposure Therapy** (arXiv, Nov 2026)
+  *Annika Trapple, Daniel Reiter, Alexander Karner, David Steyrl, Frank Scharnowski*
+  [Paper](https://arxiv.org/abs/2612.00115)
+  > Predicts fine-grained fear ratings of visual stimuli in 241 spider-fearful participants (29,908 ratings) with TabICL, which takes a few individual calibration ratings and does not retrain. Accuracy rises sharply from 5-10 calibration ratings. The gain remains when calibration is restricted to low-intensity stimuli, so the pre-assessment avoids the more distressing images, and when predictors are limited to readily available ones such as age and a questionnaire score. The low-intensity pattern also holds in an independent holdout cohort. Visual stimulus properties are the strongest predictor, then spider-fear severity.
 
 **Economics, finance & marketing**
 
@@ -2076,6 +2160,13 @@ TFMs applied outside classic tabular benchmarks, and domain-specific evaluations
   *Ed deHaan, Allen H. Huang*
   [Paper](https://arxiv.org/abs/2611.13550)
   > A technical note for accounting research that evaluates tabular foundation models on one benchmark task: predicting firms' next-year earnings changes. The models studied are pretrained on synthetic tables, which avoids look-ahead bias from memorizing firms' outcomes, and they predict in context with no post-release training or tuning. Google Research's TabFM is more accurate than a fine-tuned open-weight language model from recent accounting work and than the tree-based models compared, and it is faster and less compute-intensive than the language model. Several tree specifications are faster than TabFM. The authors frame the result as a single-task comparison, and state that no model class is likely to dominate every setting.
+
+**Psychology**
+
+- **Foundation models for predicting human responses: When are they useful, and how do they compare with conventional models?** (arXiv, Dec 2026)
+  *Zonghan Li, Feng Ji*
+  [Paper](https://arxiv.org/abs/2612.01226) | [Code](https://github.com/li-zonghan/foundation-model)
+  > A practical comparison of tabular foundation models and large language models with conventional predictors for psychological and behavioral outcomes, using life satisfaction as the running example. On structured participant data across 41 outcomes from nine studies (N = 22,622), six foundation models are compared with conventional models. Across most sample sizes, tabular foundation models matched or outperformed tuned conventional models without study-specific hyperparameter tuning. Zero-shot predictions from language models, which use no human labels for the outcome, outperformed conventional models fitted to small samples. The paper also discusses risks from the data these models are trained on.
 
 ## Benchmarks & Evaluation
 
@@ -2175,4 +2266,4 @@ Contributions are welcome! Please feel free to submit a Pull Request to add new 
 4. Submit a PR.
 
 ---
-*Last updated: November 2026*
+*Last updated: December 2026*
