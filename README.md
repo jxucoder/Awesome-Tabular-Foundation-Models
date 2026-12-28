@@ -66,7 +66,7 @@ LTMs could serve as invaluable tools for:
 
 ## Software & Code
 
-- **[PFNs](https://github.com/automl/PFNs)**: The official general-purpose library for creating and training Prior-Data Fitted Networks.
+- **[PFNs](https://github.com/SamuelGabriel/PFNs)**: The official general-purpose library for creating and training Prior-Data Fitted Networks.
 - **[TabPFN](https://github.com/PriorLabs/TabPFN)**: The official repository for the TabPFN model.
 - **[TabICL](https://github.com/soda-inria/tabicl)**: Official implementation of TabICL and TabICLv2, open-source tabular foundation models for classification and regression.
 - **[TabSwift](https://github.com/LAMDA-Tabular/TabSwift)**: Official code for TabSwift, a lightweight row-wise attention TFM with adaptive early-exit.
@@ -106,6 +106,8 @@ LTMs could serve as invaluable tools for:
 - **[EpICL](https://github.com/ElSacho/EpICL)**: Pretraining code and weights for EpICL, an epistemic tabular foundation model for regression that returns a posterior over the conditional law, not only its mean.
 - **[Lattice](https://github.com/hachure-ai/Lattice)**: Tabular foundation models for classification and regression (about 10M and 38M parameters) and a native multi-output model. Weights: [hachure-ai/Lattice](https://huggingface.co/hachure-ai/Lattice) (CC BY-NC 4.0).
 - **[Tabular Selective Attention](https://github.com/daniallegue/TSA)**: Model-agnostic scores that reshape a TFM's attention over context rows, with pruning of uninformative rows.
+- **[CellPFN](https://github.com/JLuengo/CellPFN)**: Code and trained weights for CellPFN, a prior-data fitted network that flags corrupted numeric cells and is applied to a new table in context. Weights: [v1.0](https://github.com/JLuengo/CellPFN/releases/tag/v1.0) (`cellpfn_seed0.pt`–`cellpfn_seed4.pt`). MIT license.
+- **[Bishop 1.0](https://github.com/LEC-AI/bishop-1)**: LEC AI's tabular foundation model for classification and regression, pretrained from scratch on synthetic tables and applied in context. Separate 261M-parameter checkpoints for each task. Weights: [lec-ai/bishop-1.0](https://huggingface.co/lec-ai/bishop-1.0) (CC BY-NC 4.0; access by request). The technical report is still in preparation.
 
 ## Papers
 
@@ -123,7 +125,7 @@ LTMs could serve as invaluable tools for:
 
 - **Transformers Can Do Bayesian Inference** (ICLR 2022)
   *Samuel Müller, Noah Hollmann, Sebastian Pineda Arango, Josif Grabocka, Frank Hutter*
-  [Paper](https://openreview.net/forum?id=KSugKcbNf9) | [Code](https://github.com/automl/PFNs)
+  [Paper](https://openreview.net/forum?id=KSugKcbNf9) | [Code](https://github.com/SamuelGabriel/PFNs)
   > The seminal paper introducing Prior-Data Fitted Networks (PFNs). It demonstrates how Transformers can be trained to approximate posterior predictive distributions for diverse priors, including Gaussian Processes and simple neural networks.
 
 - **Towards Foundation Models for Learning on Tabular Data** (arXiv 2023)
@@ -154,7 +156,7 @@ LTMs could serve as invaluable tools for:
 
 - **TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second** (ICLR 2023)
   *Noah Hollmann, Samuel Müller, Katharina Eggensperger, Frank Hutter*
-  [Paper](https://openreview.net/forum?id=cp5PboIqf7r) | [Code](https://github.com/automl/TabPFN)
+  [Paper](https://openreview.net/forum?id=cp5PboIqf7r) | [Code](https://github.com/PriorLabs/TabPFN)
   > Applies PFNs to tabular classification. TabPFN is a single model pre-trained on synthetic data that achieves state-of-the-art performance on small tabular datasets, often beating Gradient Boosted Decision Trees without tuning.
 
 - **TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models** (arXiv 2025)
@@ -722,6 +724,11 @@ LTMs could serve as invaluable tools for:
   [Paper](https://arxiv.org/abs/2612.02229) | [Code](https://github.com/hachure-ai/Lattice) | [Weights](https://huggingface.co/hachure-ai/Lattice)
   > A family of tabular foundation models, pretrained on synthetic tasks and adapted by in-context learning without fine-tuning, intended as the predictive core of broader systems. Classification and regression models have about 10 million and 38 million parameters. On TabArena, TALENT, BeyondArena, and TabBench-Bio, Lattice outperforms strong task-specific tabular methods and is competitive with tabular foundation models of comparable size, with a favorable accuracy-efficiency trade-off. The native multi-output model, Lattice-MT, shares computation across targets and reduces inference cost while remaining competitive. Weights pretrained only on synthetic tables also transfer to frozen image and audio embeddings for few-shot classification. A Predictive Harness maps domain problems onto one context-query interface; the paper demonstrates robotic manipulation, game decisions, EEG decoding, SAT solver selection, causal effect estimation, and black-box optimization.
 
+- **Handling Numeric Attribute Noise in Tables with a Corruption Prior** (arXiv, Dec 2026)
+  *Julián Luengo*
+  [Paper](https://arxiv.org/abs/2612.40854) | [Code](https://github.com/JLuengo/CellPFN)
+  > Introduces CellPFN, a network trained only on synthetic tables from an explicit prior over clean tables and corruption processes. It approximates the posterior probability that each numeric cell is corrupted and is applied to a new table in context, without fitting. On 53 test tables, three groups of injected mechanisms, and fourteen reference methods without such a prior, CellPFN outperforms those methods on average. Submitted to IEEE TKDE; under review, not yet accepted.
+
 ### Synthetic Data & Generation
 
 - **TabuLa: Harnessing Language Models for Tabular Data Synthesis** (arXiv 2023)
@@ -807,7 +814,7 @@ LTMs could serve as invaluable tools for:
 
 - **Introducing KumoRFM: A Foundation Model for In-Context Learning on Relational Data** (Whitepaper, 2025)
   *Matthias Fey, Vid Kocijan, Federico Lopez, Jure Leskovec*
-  [Blog & Whitepaper](https://kumo.ai/company/news/kumo-relational-foundation-model/)
+  [Overview](https://docs.nvidia.com/sdgm/research/concepts-models/kumorfm-paper)
   > A Relational Foundation Model (RFM) extending in-context learning to multi-table relational graphs. It uses a Relational Graph Transformer to reason across arbitrary schemas and supports zero-shot prediction.
 
 - **Foundation Models for Tabular Data within Systemic Context (FMSLT)** (arXiv 2025)
